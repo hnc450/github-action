@@ -1,0 +1,15 @@
+name : Hello world
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-20.04
+    steps:
+      - name: Pass hello to a file
+        run: echo "Hello, world!" >> hello.txt
+      
+      - name: Cat hello and count lines
+        run: cat hello.txt | wc -l
