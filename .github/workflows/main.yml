@@ -8,5 +8,8 @@ jobs:
   say-hello:
     runs-on: ubuntu-latest
     steps:
+      - name: Create hello.txt file
+        run: touch hello.txt
+        
       - name: Pass hello to a file
         run: echo "Hello, world!" >> hello.txt
