@@ -10,6 +10,23 @@ jobs:
     steps:
       - name: Create hello.txt file
         run: touch hello.txt
-        
+
       - name: Pass hello to a file
         run: echo "Hello, world!" >> hello.txt
+  
+      - name: Display the contents of hello.txt
+        run: cat hello.txt
+
+  make-directory:
+    runs-on: ubuntu-latest
+    steps:
+       - name: Create a new directory
+         run: mkdir tests
+
+       - name: Make directory in own directory
+         run: mkdir -p tests/subtests
+
+       - name: Create file in both directories
+         run: |
+           touch tests/test.txt
+           touch tests/subtests/test.txt
