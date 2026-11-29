@@ -1,0 +1,12 @@
+name : Hello world
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pass hello to a file
+        run: echo "Hello, world!" >> hello.txt
